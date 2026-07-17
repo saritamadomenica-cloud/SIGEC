@@ -1238,7 +1238,16 @@ function IncidentDetail({ incident }: { incident: Incident }) {
 
 // ─── Panel Nav Buttons ─────────────────────────────────────────────────────────
 
-function PanelNav() {
+/**
+ * PanelNav — Barra de navegación superior con botones "ATRÁS" e "INICIO".
+ *
+ * Recibe callbacks `onBack` y `onHome` desde el componente padre para
+ * integrarse con la navegación por estado (setState) de la aplicación.
+ * - `onBack`: retrocede un paso dentro de la vista actual, o vuelve a la
+ *   selección de roles / landing si ya está en el paso inicial.
+ * - `onHome`: siempre redirige a la pantalla principal (landing page).
+ */
+function PanelNav({ onBack, onHome }: { onBack?: () => void; onHome?: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const btnCls = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#ECEFF1] text-[#212121] text-[10px] tracking-wider hover:bg-[#F5F7FA] hover:border-[#CFD8DC] transition-all duration-200 shadow-sm cursor-pointer select-none";
 
@@ -1257,11 +1266,11 @@ function PanelNav() {
 
   return (
     <div ref={ref} className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0">
-      <button onClick={() => window.history.back()} className={btnCls} style={MONO} aria-label="Volver atrás">
+      <button onClick={() => (onBack ? onBack() : window.history.back())} className={btnCls} style={MONO} aria-label="Volver atrás">
         <ChevronLeft className="w-3 h-3" />
         <span>ATRÁS</span>
       </button>
-      <button onClick={scrollToTop} className={btnCls} style={MONO} aria-label="Volver al inicio del panel">
+      <button onClick={() => (onHome ? onHome() : scrollToTop())} className={btnCls} style={MONO} aria-label="Volver al inicio">
         <Home className="w-3 h-3" />
         <span>INICIO</span>
       </button>
@@ -1271,10 +1280,36 @@ function PanelNav() {
 
 // ─── Coordinator View ─────────────────────────────────────────────────────────
 
-function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | null; setSelectedId: (id: string) => void }) {
+/**
+ * CoordinatorView — Panel principal del coordinador con mapa, lista y detalle.
+ *
+ * Recibe `onBack` y `onHome` para integrarse con la navegación de AppContent.
+ * La lógica de "ATRÁS" es contextual: si el usuario está en la pestaña detalle,
+ * retrocede a la pestaña lista; si está en mapa, retrocede a lista; y si ya
+ * está en lista, ejecuta `onBack` para volver a la selección de roles.
+ */
+function CoordinatorView({
+  selectedId, setSelectedId,
+  onBack, onHome,
+}: {
+  selectedId: string | null;
+  setSelectedId: (id: string) => void;
+  onBack?: () => void;
+  onHome?: () => void;
+}) {
   const [filter, setFilter] = useState<FilterLevel>("TODOS");
   const [search, setSearch] = useState("");
   const [mobileTab, setMobileTab] = useState<MobileTab>("lista");
+
+  // Callback contextual para "ATRÁS": primero retrocede entre pestañas móviles,
+  // y solo si ya está en "lista" ejecuta el onBack global (volver a roles/landing).
+  function handlePanelBack() {
+    if (mobileTab === "detalle" || mobileTab === "mapa") {
+      setMobileTab("lista");
+    } else {
+      onBack?.();
+    }
+  }
   const isMobile = useIsMobile();
   const searchId = useId();
 
@@ -1330,7 +1365,7 @@ function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | n
     ];
     return (
       <div className="flex-1 flex flex-col min-h-0">
-        <PanelNav />
+        <PanelNav onBack={handlePanelBack} onHome={onHome} />
         <div className="flex-1 overflow-hidden min-h-0 relative">
           <AnimatePresence mode="wait">
             <motion.div key={mobileTab} className="size-full absolute inset-0"
@@ -1370,7 +1405,7 @@ function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | n
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden min-h-0">
-      <PanelNav />
+      <PanelNav onBack={handlePanelBack} onHome={onHome} />
       <div className="flex-1 flex overflow-hidden min-h-0">
         <aside className="w-56 lg:w-64 shrink-0 flex flex-col border-r border-[#ECEFF1] min-h-0" aria-label="Lista de incidentes">{Sidebar}</aside>
       <main className="flex-1 flex flex-col min-w-0" aria-label="Mapa operativo">
@@ -1526,7 +1561,16 @@ function useVoiceRecognition(onResult: (text: string) => void) {
   return { listening, supported, toggle };
 }
 
-function CitizenView() {
+/**
+ * CitizenView — Flujo de reporte ciudadano de incidentes.
+ *
+ * Recibe `onBack` y `onHome` para integrarse con la navegación de AppContent.
+ * La lógica de "ATRÁS" es contextual y retrocede paso a paso:
+ *   1. Si el overlay de emergencia grave está abierto → lo cierra
+ *   2. Si hay un tipo seleccionado (formulario visible) → deselecciona el tipo
+ *   3. Si ya está en la pantalla inicial → ejecuta `onBack` (volver a roles/landing)
+ */
+function CitizenView({ onBack, onHome }: { onBack?: () => void; onHome?: () => void }) {
   const [selectedType, setSelectedType] = useState<IncidentType | null>(null);
   const [form, setForm] = useState<{ description: string; location: string; severity: Severity | "" }>({ description: "", location: "", severity: "" });
   const [submitted, setSubmitted] = useState<string | null>(null);
@@ -1540,6 +1584,18 @@ function CitizenView() {
   const { listening, supported: voiceSupported, toggle: toggleVoice } = useVoiceRecognition((text) => {
     setForm(f => ({ ...f, description: f.description ? `${f.description} ${text}` : text }));
   });
+
+  // Callback contextual para "ATRÁS": retrocede un paso en el flujo ciudadano.
+  function handlePanelBack() {
+    if (graveOverlay) {
+      setGraveOverlay(false);
+    } else if (selectedType !== null) {
+      setSelectedType(null);
+      setForm({ description: "", location: "", severity: "" });
+    } else {
+      onBack?.();
+    }
+  }
 
   function handleSelectType(type: IncidentType) {
     setSelectedType(type);
@@ -1594,7 +1650,7 @@ function CitizenView() {
 
   return (
     <main className="flex-1 overflow-y-auto bg-[#F5F7FA] min-h-0 relative" aria-label="Reporte ciudadano">
-      <PanelNav />
+      <PanelNav onBack={handlePanelBack} onHome={onHome} />
       <AnimatePresence>
         {graveOverlay && selectedType && (
           <GraveOverlay
@@ -1847,7 +1903,14 @@ function CitizenView() {
 
 // ─── Admin View ───────────────────────────────────────────────────────────────
 
-function AdminView() {
+/**
+ * AdminView — Panel de administración con resumen operativo y estadísticas.
+ *
+ * Recibe `onBack` y `onHome` para integrarse con la navegación de AppContent.
+ * No tiene sub-navegación interna, por lo que "ATRÁS" siempre vuelve a la
+ * selección de roles / landing.
+ */
+function AdminView({ onBack, onHome }: { onBack?: () => void; onHome?: () => void }) {
   const totalAffected = INCIDENTS.reduce((a, i) => a + i.affectedCount, 0);
   const cards = [
     { label: "ACTIVOS",    value: INCIDENTS.filter(i => i.status === "activo").length,     sub: "requieren atención", color: "#F44336" },
@@ -1860,7 +1923,7 @@ function AdminView() {
 
   return (
     <main className="flex-1 overflow-y-auto bg-[#F5F7FA] min-h-0" aria-label="Panel de administración">
-      <PanelNav />
+      <PanelNav onBack={onBack} onHome={onHome} />
       <div className="max-w-5xl mx-auto px-4 md:px-6 pb-6">
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-2"><BarChart2 className="w-4 h-4 text-[#1565C0]" /><span className="text-[9px] text-[#1565C0] tracking-widest" style={MONO}>PANEL DE ADMINISTRACIÓN</span></div>
@@ -2136,17 +2199,17 @@ function AppContent() {
               <AnimatePresence mode="wait">
                 {role === "coordinador" && (
                   <motion.div key="coord" {...CONTENT_TRANSITION} className="h-full flex flex-col overflow-hidden">
-                    <CoordinatorView selectedId={selectedId} setSelectedId={setSelectedId} />
+                    <CoordinatorView selectedId={selectedId} setSelectedId={setSelectedId} onBack={handleBack} onHome={handleGoHome} />
                   </motion.div>
                 )}
                 {role === "ciudadano" && (
                   <motion.div key="ciud" {...CONTENT_TRANSITION} className="h-full flex flex-col overflow-hidden">
-                    <CitizenView />
+                    <CitizenView onBack={handleBack} onHome={handleGoHome} />
                   </motion.div>
                 )}
                 {role === "administrador" && (
                   <motion.div key="admin" {...CONTENT_TRANSITION} className="h-full flex flex-col overflow-hidden">
-                    <AdminView />
+                    <AdminView onBack={handleBack} onHome={handleGoHome} />
                   </motion.div>
                 )}
               </AnimatePresence>
