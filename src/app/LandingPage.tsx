@@ -29,18 +29,18 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       {/* ── Navbar ── */}
-      <nav className="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: PRIMARY }}>
-              <Shield className="w-5 h-5 text-white" />
+      <nav className="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 pt-[var(--sat,0px)]">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: PRIMARY }}>
+              <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <span className="text-lg font-bold tracking-[0.15em]" style={{ color: TEXT_DARK, ...COND }}>SIGEC</span>
+            <span className="text-base sm:text-lg font-bold tracking-[0.15em]" style={{ color: TEXT_DARK, ...COND }}>SIGEC</span>
           </div>
           <button
             type="button"
             onClick={() => navigate("/login")}
-            className="px-5 py-2.5 rounded-full text-xs font-semibold text-white transition-all hover:opacity-90"
+            className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-xs font-semibold text-white transition-all hover:opacity-90"
             style={{ backgroundColor: PRIMARY, ...MONO }}
           >
             Iniciar Sesión
@@ -49,7 +49,7 @@ export default function LandingPage() {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative pt-32 pb-24 md:pt-44 md:pb-36 px-6" style={{ backgroundColor: PRIMARY }}>
+      <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 md:pt-44 md:pb-36 px-4 sm:px-6" style={{ backgroundColor: PRIMARY }}>
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -60,7 +60,7 @@ export default function LandingPage() {
             </div>
           </motion.div>
 
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="text-5xl md:text-7xl font-bold leading-[1.05] mb-6 text-white" style={{ ...COND, letterSpacing: "0.02em" }}>
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }} className="text-3xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 text-white" style={{ ...COND, letterSpacing: "0.02em" }}>
             Sistema de Gestión de<br />Emergencias Ciudadanas
           </motion.h1>
 
@@ -79,7 +79,7 @@ export default function LandingPage() {
 
       {/* ── Stats ── */}
       <section className="border-y border-slate-100" style={{ backgroundColor: BG_LIGHT }}>
-        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {[
             { value: "24/7", label: "Disponibilidad" },
             { value: "<5min", label: "Respuesta promedio" },
@@ -95,7 +95,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── Features ── */}
-      <section className="py-20 md:py-28 px-6" style={{ backgroundColor: BG_LIGHT }}>
+      <section className="py-14 sm:py-20 md:py-28 px-4 sm:px-6" style={{ backgroundColor: BG_LIGHT }}>
         <div className="max-w-6xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="text-[10px] tracking-[0.3em] font-semibold" style={{ color: PRIMARY, ...MONO }}>FUNCIONALIDADES</span>
@@ -117,7 +117,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── CTA Final ── */}
-      <section className="py-20 md:py-28 px-6" style={{ backgroundColor: PRIMARY }}>
+      <section className="py-14 sm:py-20 md:py-28 px-4 sm:px-6" style={{ backgroundColor: PRIMARY }}>
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl md:text-5xl font-bold mb-5 text-white" style={{ ...COND }}>¿Listo para empezar?</h2>
           <p className="text-base mb-10 max-w-md mx-auto text-white/60" style={MONO}>Unite a la red de emergencias ciudadanas y ayudá a hacer tu ciudad más segura.</p>
@@ -129,8 +129,8 @@ export default function LandingPage() {
       </section>
 
       {/* ── Footer ── */}
-      <footer className="border-t border-slate-200 py-10 px-6 bg-white">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <footer className="border-t border-slate-200 py-8 px-4 sm:px-6 bg-white">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: PRIMARY }}>
               <Shield className="w-4 h-4 text-white" />

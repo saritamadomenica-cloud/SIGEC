@@ -476,13 +476,13 @@ function AuthLeftPanel({ onGoHome }: { onGoHome?: () => void } = {}) {
 
 function AuthMobileLogo({ onGoHome }: { onGoHome?: () => void } = {}) {
   return (
-    <button type="button" onClick={onGoHome} className="flex md:hidden items-center gap-3 mb-8 hover:opacity-80 transition-opacity" aria-label="Volver al inicio">
-      <div className="w-10 h-10 bg-[#1565C0] flex items-center justify-center rounded-lg">
-        <Shield className="w-5 h-5 text-white" />
+    <button type="button" onClick={onGoHome} className="flex md:hidden items-center gap-2.5 mb-4 sm:mb-8 hover:opacity-80 transition-opacity" aria-label="Volver al inicio">
+      <div className="w-9 h-9 sm:w-10 sm:h-10 bg-[#1565C0] flex items-center justify-center rounded-lg">
+        <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
       </div>
       <div>
-        <div className="text-lg font-bold text-[#1565C0] tracking-widest" style={COND}>SIGEC</div>
-        <div className="text-[8px] text-[#37474F]" style={MONO}>GESTIÓN DE EMERGENCIAS</div>
+        <div className="text-base sm:text-lg font-bold text-[#1565C0] tracking-widest" style={COND}>SIGEC</div>
+        <div className="text-[7px] sm:text-[8px] text-[#37474F]" style={MONO}>GESTIÓN DE EMERGENCIAS</div>
       </div>
     </button>
   );
@@ -504,11 +504,11 @@ function AccessibilityToolbar({
   onToggleSpeech: () => void;
 }) {
   return (
-    <div className="mb-4 flex flex-wrap gap-2">
+    <div className="mb-4 flex flex-nowrap gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1">
       <button
         type="button"
         onClick={onToggleAccessibility}
-        className={`rounded-full border px-3 py-2 text-[9px] font-semibold tracking-widest transition-all ${accessibilityEnhanced ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
+        className={`shrink-0 rounded-full border px-2.5 sm:px-3 py-1.5 sm:py-2 text-[8px] sm:text-[9px] font-semibold tracking-widest transition-all ${accessibilityEnhanced ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
         style={MONO}
       >
         {accessibilityEnhanced ? "TEXTO NORMAL" : "TEXTO GRANDE"}
@@ -516,7 +516,7 @@ function AccessibilityToolbar({
       <button
         type="button"
         onClick={onToggleHearingImpaired}
-        className={`rounded-full border px-3 py-2 text-[9px] font-semibold tracking-widest transition-all ${hearingImpaired ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
+        className={`shrink-0 rounded-full border px-2.5 sm:px-3 py-1.5 sm:py-2 text-[8px] sm:text-[9px] font-semibold tracking-widest transition-all ${hearingImpaired ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
         style={MONO}
       >
         {hearingImpaired ? "SUBTÍTULOS ON" : "SUBTÍTULOS OFF"}
@@ -524,7 +524,7 @@ function AccessibilityToolbar({
       <button
         type="button"
         onClick={onToggleSpeech}
-        className={`rounded-full border px-3 py-2 text-[9px] font-semibold tracking-widest transition-all ${speechEnabled ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
+        className={`shrink-0 rounded-full border px-2.5 sm:px-3 py-1.5 sm:py-2 text-[8px] sm:text-[9px] font-semibold tracking-widest transition-all ${speechEnabled ? "border-[#1565C0] bg-[#E3EAF6] text-[#1565C0]" : "border-[#ECEFF1] bg-white text-[#37474F]"}`}
         style={MONO}
       >
         {speechEnabled ? "AUDIO ON" : "AUDIO OFF"}
@@ -546,11 +546,11 @@ function RoleSelectScreen({ onSelect, onGoHome, accessibilityEnhanced, onToggleA
   ];
 
   return (
-    <div className="size-full flex bg-white overflow-hidden">
+    <div className="flex min-h-screen h-full bg-white overflow-hidden">
       <AuthLeftPanel onGoHome={onGoHome} />
-      <main className="flex-1 flex flex-col items-center justify-center p-6 bg-[#F5F7FA] overflow-y-auto" aria-label="Contenido principal">
+      <main className="flex-1 flex flex-col items-center justify-start md:justify-center p-4 sm:p-6 bg-[#F5F7FA] overflow-y-auto" aria-label="Contenido principal">
         <AuthMobileLogo onGoHome={onGoHome} />
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-sm py-4 md:py-0">
           <AccessibilityToolbar accessibilityEnhanced={accessibilityEnhanced} onToggleAccessibility={onToggleAccessibility} hearingImpaired={hearingImpaired} onToggleHearingImpaired={onToggleHearingImpaired} speechEnabled={speechEnabled} onToggleSpeech={onToggleSpeech} />
           {hearingImpaired && (
             <div className="app-a11y-banner mb-4 rounded-lg border border-[#1565C0] bg-[#E3EAF6] p-3">
@@ -634,11 +634,11 @@ function CitizenLoginScreen({ onBack, onLogin, accessibilityEnhanced, onToggleAc
   }
 
   return (
-    <div className="size-full flex bg-white overflow-hidden">
+    <div className="flex min-h-screen h-full bg-white overflow-hidden">
       <AuthLeftPanel onGoHome={onBack} />
-      <main className="flex-1 flex flex-col items-center justify-center p-6 bg-[#F5F7FA] overflow-y-auto" aria-label="Acceso ciudadano">
+      <main className="flex-1 flex flex-col items-center justify-start md:justify-center p-4 sm:p-6 bg-[#F5F7FA] overflow-y-auto" aria-label="Acceso ciudadano">
         <AuthMobileLogo onGoHome={onBack} />
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-sm py-4 md:py-0">
           <button type="button" onClick={onBack} className="flex items-center gap-1.5 text-[9px] text-[#37474F] hover:text-[#37474F] transition-colors mb-5 border border-[#ECEFF1] rounded-lg px-3 py-2 bg-white hover:bg-[#F5F7FA] font-semibold" style={MONO}>
             <ChevronLeft className="w-3.5 h-3.5" /> VOLVER
           </button>
@@ -846,11 +846,11 @@ function StaffLoginScreen({
   }
 
   return (
-    <div className="size-full flex bg-white overflow-hidden">
+    <div className="flex min-h-screen h-full bg-white overflow-hidden">
       <AuthLeftPanel onGoHome={onBack} />
-      <main className="flex-1 flex flex-col items-center justify-center p-6 bg-[#F5F7FA] overflow-y-auto" aria-label={`Acceso ${roleLabel}`}>
+      <main className="flex-1 flex flex-col items-center justify-start md:justify-center p-4 sm:p-6 bg-[#F5F7FA] overflow-y-auto" aria-label={`Acceso ${roleLabel}`}>
         <AuthMobileLogo onGoHome={onBack} />
-        <div className="w-full max-w-sm">
+        <div className="w-full max-w-sm py-4 md:py-0">
           <button type="button" onClick={onBack} className="flex items-center gap-1.5 text-[9px] text-[#37474F] hover:text-[#37474F] transition-colors mb-5 border border-[#ECEFF1] rounded-lg px-3 py-2 bg-white hover:bg-[#F5F7FA] font-semibold" style={MONO}>
             <ChevronLeft className="w-3.5 h-3.5" /> VOLVER
           </button>
@@ -1049,7 +1049,7 @@ function Header({ role, userName, onLogout, notifications, onMarkRead, onMarkAll
   const roleLabel: Record<Role, string> = { coordinador: "COORD.", ciudadano: "CIUD.", administrador: "ADMIN." };
 
   return (
-    <header className="flex-none h-14 bg-[#1565C0] flex items-center px-3 md:px-4 gap-2 shrink-0 shadow-md">
+    <header className="flex-none h-14 bg-[#1565C0] flex items-center px-3 md:px-4 gap-2 shrink-0 shadow-md pt-[var(--sat,0px)]">
       <div className="flex items-center gap-2 shrink-0">
         <Shield className="w-5 h-5 text-white shrink-0" />
         <div>
@@ -1099,7 +1099,7 @@ function Header({ role, userName, onLogout, notifications, onMarkRead, onMarkAll
           </AnimatePresence>
         </button>
         {isNotificationsOpen && (
-          <div className="absolute right-0 top-10 w-80 rounded-xl border border-[#ECEFF1] bg-white shadow-xl z-30">
+          <div className="absolute right-0 top-10 w-[calc(100vw-2rem)] max-w-80 rounded-xl border border-[#ECEFF1] bg-white shadow-xl z-30">
             <div className="flex items-center justify-between border-b border-[#ECEFF1] px-3 py-2">
               <div>
                 <p className="text-[10px] font-bold text-[#1565C0]" style={COND}>NOTIFICACIONES</p>
@@ -1351,7 +1351,7 @@ function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | n
         </div>
 
         {/* Bottom tab bar */}
-        <nav className="shrink-0 h-16 bg-white border-t border-[#ECEFF1] flex shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" aria-label="Navegación móvil">
+        <nav className="shrink-0 h-16 bg-white border-t border-[#ECEFF1] flex shadow-[0_-2px_12px_rgba(0,0,0,0.06)] pb-[var(--sab,0px)]" aria-label="Navegación móvil">
           {mobileTabs.map(tab => {
             const isActive = mobileTab === tab.value;
             return (
@@ -1372,7 +1372,7 @@ function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | n
     <div className="flex-1 flex flex-col overflow-hidden min-h-0">
       <PanelNav />
       <div className="flex-1 flex overflow-hidden min-h-0">
-        <aside className="w-64 shrink-0 flex flex-col border-r border-[#ECEFF1] min-h-0" aria-label="Lista de incidentes">{Sidebar}</aside>
+        <aside className="w-56 lg:w-64 shrink-0 flex flex-col border-r border-[#ECEFF1] min-h-0" aria-label="Lista de incidentes">{Sidebar}</aside>
       <main className="flex-1 flex flex-col min-w-0" aria-label="Mapa operativo">
         <div className="shrink-0 flex items-center gap-2 px-4 py-2 bg-white border-b border-[#ECEFF1]">
           <div className="w-2 h-2 rounded-full bg-[#F44336] animate-pulse" />
@@ -1380,7 +1380,7 @@ function CoordinatorView({ selectedId, setSelectedId }: { selectedId: string | n
         </div>
         <div className="flex-1 relative"><CityMap selectedId={selectedId} onSelect={setSelectedId} /></div>
       </main>
-      <aside className="w-72 shrink-0 flex flex-col border-l border-[#ECEFF1] min-h-0" aria-label="Detalle del incidente">
+      <aside className="w-64 lg:w-72 shrink-0 flex flex-col border-l border-[#ECEFF1] min-h-0" aria-label="Detalle del incidente">
         {selected
           ? <IncidentDetail incident={selected} />
           : <div className="size-full flex flex-col items-center justify-center gap-3 bg-[#F5F7FA]">
@@ -1892,7 +1892,7 @@ function AdminView() {
                 return (
                   <div key={type} className="flex items-center gap-3">
                     <Icon className="w-3.5 h-3.5 text-[#37474F] shrink-0" />
-                    <span className="text-[9px] text-[#37474F] w-20 shrink-0" style={MONO}>{type}</span>
+                    <span className="text-[9px] text-[#37474F] w-16 sm:w-20 shrink-0" style={MONO}>{type}</span>
                     <div className="flex-1 h-1.5 bg-[#F5F7FA] rounded-full overflow-hidden">
                       <div className="h-full bg-[#1565C0] rounded-full" style={{ width: `${pct}%`, opacity: 0.7 }} />
                     </div>
@@ -1910,22 +1910,26 @@ function AdminView() {
             <div className="flex items-center gap-2"><FileText className="w-3.5 h-3.5 text-[#37474F]" /><span className="text-[9px] text-[#37474F] tracking-widest" style={MONO}>REGISTRO COMPLETO</span></div>
             <span className="text-[8px] text-[#37474F]" style={MONO}>{INCIDENTS.length} registros</span>
           </div>
-          <div className="grid px-5 py-2 border-b border-[#ECEFF1] bg-[#FAFBFC] text-[7px] text-[#37474F] tracking-widest" style={{ gridTemplateColumns: "80px 1fr 130px 90px 110px 130px", ...MONO }}>
-            <span>ID</span><span>INCIDENTE</span><span>UBICACIÓN</span><span>SEVERIDAD</span><span>ESTADO</span><span>UNIDAD</span>
-          </div>
-          {INCIDENTS.map((inc, idx) => {
-            const col = sevStyle(inc.severity); const stat = statusCfg(inc.status); const Icon = TYPE_ICONS[inc.type];
-            return (
-              <div key={inc.id} className={`grid px-5 py-3 hover:bg-[#F5F7FA] transition-colors items-center ${idx < INCIDENTS.length - 1 ? "border-b border-[#F5F7FA]" : ""}`} style={{ gridTemplateColumns: "80px 1fr 130px 90px 110px 130px" }}>
-                <span className="text-[9px] text-[#37474F]" style={MONO}>{inc.id}</span>
-                <div className="flex items-center gap-2 pr-4 min-w-0"><Icon className={`w-3 h-3 shrink-0 ${col.text}`} /><span className="text-xs text-[#37474F] font-medium truncate">{inc.title}</span></div>
-                <span className="text-[9px] text-[#37474F] truncate pr-2" style={MONO}>{inc.location.split(",")[0]}</span>
-                <div className="flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: col.dot }} /><span className={`text-[8px] ${col.text}`} style={MONO}>{inc.severity}</span></div>
-                <span className={`text-[8px] px-1.5 py-0.5 rounded-full w-fit ${stat.bgCls}`} style={MONO}>{stat.label}</span>
-                <span className="text-[9px] text-[#37474F] truncate" style={MONO}>{inc.assignedUnit || "—"}</span>
+          <div className="overflow-x-auto">
+            <div className="min-w-[600px]">
+              <div className="grid px-5 py-2 border-b border-[#ECEFF1] bg-[#FAFBFC] text-[7px] text-[#37474F] tracking-widest" style={{ gridTemplateColumns: "80px 1fr 130px 90px 110px 130px", ...MONO }}>
+                <span>ID</span><span>INCIDENTE</span><span>UBICACIÓN</span><span>SEVERIDAD</span><span>ESTADO</span><span>UNIDAD</span>
               </div>
-            );
-          })}
+              {INCIDENTS.map((inc, idx) => {
+                const col = sevStyle(inc.severity); const stat = statusCfg(inc.status); const Icon = TYPE_ICONS[inc.type];
+                return (
+                  <div key={inc.id} className={`grid px-5 py-3 hover:bg-[#F5F7FA] transition-colors items-center ${idx < INCIDENTS.length - 1 ? "border-b border-[#F5F7FA]" : ""}`} style={{ gridTemplateColumns: "80px 1fr 130px 90px 110px 130px" }}>
+                    <span className="text-[9px] text-[#37474F]" style={MONO}>{inc.id}</span>
+                    <div className="flex items-center gap-2 pr-4 min-w-0"><Icon className={`w-3 h-3 shrink-0 ${col.text}`} /><span className="text-xs text-[#37474F] font-medium truncate">{inc.title}</span></div>
+                    <span className="text-[9px] text-[#37474F] truncate pr-2" style={MONO}>{inc.location.split(",")[0]}</span>
+                    <div className="flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: col.dot }} /><span className={`text-[8px] ${col.text}`} style={MONO}>{inc.severity}</span></div>
+                    <span className={`text-[8px] px-1.5 py-0.5 rounded-full w-fit ${stat.bgCls}`} style={MONO}>{stat.label}</span>
+                    <span className="text-[9px] text-[#37474F] truncate" style={MONO}>{inc.assignedUnit || "—"}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Mobile cards */}
@@ -2069,7 +2073,7 @@ function AppContent() {
   const authKey = isLoggedIn ? "app" : authScreen;
 
   return (
-    <div className="size-full overflow-hidden" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
+    <div className="size-full overflow-hidden max-w-screen" style={{ fontFamily: "'Inter', system-ui, sans-serif" }}>
       <AnimatePresence mode="wait">
         {!isLoggedIn ? (
           <motion.div key={authKey} {...SCREEN_TRANSITION} className="size-full">
@@ -2176,7 +2180,7 @@ function AppContent() {
 
       {/* Live caption / subtitle bar — audio reading and hearing-impaired mode */}
       {(hearingImpaired || speechEnabled) && caption && (
-        <div className="app-caption-bar fixed inset-x-0 bottom-8 md:bottom-9 z-[60] flex justify-center px-3 pointer-events-none">
+        <div className="app-caption-bar fixed inset-x-0 bottom-8 md:bottom-9 z-[60] flex justify-center px-3 pointer-events-none pb-[var(--sab,0px)]">
           <div className="pointer-events-auto w-full max-w-3xl rounded-xl border border-[#1565C0] bg-[#0D2A54]/95 px-4 py-3 shadow-2xl backdrop-blur-sm">
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />

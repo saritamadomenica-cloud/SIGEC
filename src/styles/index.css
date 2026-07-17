@@ -5,6 +5,10 @@
 :root {
   font-size: 16px;
   color-scheme: light;
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
 }
 
 body {
@@ -19,6 +23,8 @@ input,
 select,
 textarea {
   min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button:focus-visible,
