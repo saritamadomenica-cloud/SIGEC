@@ -1,0 +1,67 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+:root {
+  font-size: 16px;
+  color-scheme: light;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  min-height: 44px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.16);
+}
+
+/* Large-text accessibility mode — scales every screen.
+   Scaling the root font-size grows all rem-based utilities (text-xs … text-4xl,
+   paddings, heights); the overrides below grow the fixed-px text utilities too. */
+html.accessibility-active {
+  font-size: 19px;
+}
+
+body.accessibility-active .text-\[7px\]  { font-size: 11px !important; }
+body.accessibility-active .text-\[8px\]  { font-size: 12px !important; }
+body.accessibility-active .text-\[9px\]  { font-size: 13px !important; }
+body.accessibility-active .text-\[10px\] { font-size: 14px !important; }
+body.accessibility-active .text-\[11px\] { font-size: 15px !important; }
+
+body.accessibility-active button,
+body.accessibility-active input,
+body.accessibility-active select,
+body.accessibility-active textarea {
+  min-height: 48px;
+}
+
+body.hearing-impaired-mode .app-a11y-banner {
+  border-color: #1565C0;
+  background: #E3EAF6;
+}
+
+/* Live caption / subtitle bar for audio reading + hearing-impaired mode */
+.app-caption-bar {
+  animation: app-caption-in 0.2s ease-out;
+}
+
+@keyframes app-caption-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
